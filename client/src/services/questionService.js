@@ -1,4 +1,4 @@
-const API_URL = "https://examify-tv6l.onrender.com";
+import { API_URL } from "../config/api";
 
 const parseResponse = async (response) => {
   const data = await response.json().catch(() => ({}));
@@ -29,7 +29,7 @@ export const getQuestionByIdRequest = async (id) => {
 };
 
 export const createQuestionRequest = async (payload) => {
-  const response = await fetch("${API_URL}/api/questions", {
+  const response = await fetch(`${API_URL}/api/questions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",

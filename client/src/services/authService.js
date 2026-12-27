@@ -1,4 +1,4 @@
-const API_URL = "https://examify-tv6l.onrender.com";
+import { API_URL } from "../config/api";
 
 
   const parseResponse = async (response) => {

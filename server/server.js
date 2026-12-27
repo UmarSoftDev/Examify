@@ -19,12 +19,27 @@ const analyticsRoutes = require("./routes/analyticsRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Render terminates HTTPS and forwards HTTP. Trust that proxy so secure cookies are correct.
+app.set("trust proxy", 1);
+
 connectDB();
 
-// Allow the React app (CLIENT_URL) to send cookies with API requests
+const allowedOrigins = (process.env.CLIENT_URL || "https://examify-liart.vercel.app")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+// Allow the React app (CLIENT_URL) to send cookies with API requests.
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "https://examify-liart.vercel.app",
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );

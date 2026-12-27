@@ -24,10 +24,10 @@ const createJwt = (user) => {
 };
 
 /**
- * Cookie options for local HTTP development.
- * httpOnly: JavaScript on the page cannot read the token.
- * secure: false in development so cookies work on http://localhost.
- * sameSite: "lax" works for Vite proxy and same-site localhost ports.
+ * Cookie options.
+ * Local HTTP uses SameSite=Lax and Secure=false so the Vite proxy can store the cookie.
+ * Production frontend and API are on different sites, so the cookie must be
+ * SameSite=None, Secure, and Partitioned or the browser will not send it.
  */
 const getCookieOptions = () => {
   const isProduction = process.env.NODE_ENV === "production";
@@ -35,7 +35,8 @@ const getCookieOptions = () => {
   return {
     httpOnly: true,
     secure: isProduction,
-    sameSite: "lax",
+    sameSite: isProduction ? "none" : "lax",
+    partitioned: isProduction,
     path: "/",
     maxAge: COOKIE_MAX_AGE_MS,
   };
@@ -46,12 +47,8 @@ const setAuthCookie = (res, token) => {
 };
 
 const clearAuthCookie = (res) => {
-  res.clearCookie(COOKIE_NAME, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  });
+  const { maxAge, ...options } = getCookieOptions();
+  res.clearCookie(COOKIE_NAME, options);
 };
 
 module.exports = {
