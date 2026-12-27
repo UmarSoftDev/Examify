@@ -24,7 +24,7 @@ connectDB();
 // Allow the React app (CLIENT_URL) to send cookies with API requests
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "https://examify-henna.vercel.app",
+    origin: process.env.CLIENT_URL || "https://examify-liart.vercel.app",
     credentials: true,
   })
 );
