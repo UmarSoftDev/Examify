@@ -24,7 +24,7 @@ app.set("trust proxy", 1);
 
 connectDB();
 
-const allowedOrigins = (process.env.CLIENT_URL || "https://examify-liart.vercel.app")
+const allowedOrigins = (process.env.CLIENT_URL || "https://examify-byc6mwlis-umar-s-team7.vercel.app")
   .split(",")
   .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
