@@ -1,0 +1,13 @@
+.shell {
+  min-height: 100vh;
+}
+
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.mainWide {
+  max-width: 1100px;
+}
